@@ -1,0 +1,11 @@
+import { Head, Link } from '@inertiajs/react';
+import { Button } from '@/components/ui/button';
+type Category = { id: number; name: string; slug: string; description: string | null; parent: { id: number; name: string } | null; children: { id: number; name: string; slug: string }[]; products: { id: number; title: string; slug: string }[]; created_at: string | null };
+export default function ShowProductCategory({ category }: { category: Category }) {
+    return <><Head title={category.name} /><section className="max-w-3xl space-y-6 p-4"><div className="flex items-start justify-between gap-4"><div><h1 className="text-2xl font-semibold">{category.name}</h1><p className="text-sm text-muted-foreground">/{category.slug}</p></div><Button asChild><Link href={`/dashboard/products/categories/${category.id}/edit`}>Edit category</Link></Button></div>
+        <dl className="grid gap-4 rounded-lg border p-4 sm:grid-cols-2"><div><dt className="text-sm text-muted-foreground">Parent</dt><dd>{category.parent?.name ?? '—'}</dd></div><div><dt className="text-sm text-muted-foreground">Created</dt><dd>{category.created_at ? new Date(category.created_at).toLocaleDateString() : '—'}</dd></div><div className="sm:col-span-2"><dt className="text-sm text-muted-foreground">Description</dt><dd>{category.description || '—'}</dd></div></dl>
+        <div><h2 className="mb-2 text-lg font-semibold">Subcategories</h2>{category.children.length ? <ul className="list-inside list-disc space-y-1">{category.children.map((child) => <li key={child.id}><Link className="text-primary hover:underline" href={`/dashboard/products/categories/${child.id}`}>{child.name}</Link></li>)}</ul> : <p className="text-sm text-muted-foreground">No subcategories.</p>}</div>
+        <div><h2 className="mb-2 text-lg font-semibold">Products</h2>{category.products.length ? <ul className="list-inside list-disc space-y-1">{category.products.map((product) => <li key={product.id}><Link className="text-primary hover:underline" href={`/dashboard/products/${product.id}`}>{product.title}</Link></li>)}</ul> : <p className="text-sm text-muted-foreground">No products in this category.</p>}</div>
+        <Button variant="outline" asChild><Link href="/dashboard/products/categories">Back to product categories</Link></Button>
+    </section></>;
+}
